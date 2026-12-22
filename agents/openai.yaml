@@ -1,0 +1,14 @@
+interface:
+  display_name: Thai Bank Deposit Optimizer
+  short_description: Compare Thai deposits, net returns and protection
+  default_prompt: ใช้ $thai-bank-deposit-optimizer เปรียบเทียบเงินฝากธนาคารไทยล่าสุดตามเงินต้นและระยะเวลาฝาก
+    เน้นดอกเบี้ยสุทธิสูงและความเสี่ยงต่ำ
+  icon_small: assets/icon.svg
+  icon_large: assets/icon.svg
+policy:
+  products:
+  - chatgpt
+  - codex
+  - api
+  - atlas
+  allow_implicit_invocation: true
