@@ -1,10 +1,16 @@
 # Thai Bank Deposit Optimizer
 
-Agent Skill สำหรับเปรียบเทียบเงินฝากธนาคารพาณิชย์ในประเทศไทย โดยเน้นการคุ้มครองเงินต้น สภาพคล่อง และผลตอบแทนสุทธิหลังภาษี
+Agent Skill สำหรับเปรียบเทียบเงินฝากเฉพาะธนาคารพาณิชย์ที่จดทะเบียนและได้รับใบอนุญาตในประเทศไทย โดยเน้นการคุ้มครองเงินต้น สภาพคล่อง และผลตอบแทนสุทธิหลังภาษี
 
 [ภาษาไทย](#ภาษาไทย) · [English](#english)
 
 ## ภาษาไทย
+
+### ขอบเขตธนาคาร
+
+- ครอบคลุมธนาคารพาณิชย์ที่จดทะเบียนในไทย รวมธนาคารไทยที่มีผู้ถือหุ้นต่างชาติและธนาคารพาณิชย์ไร้สาขาที่ได้รับใบอนุญาตในไทย
+- ข้อมูลอ้างอิง ณ 22 ธันวาคม 2569: 17 ธนาคารพาณิชย์แบบมีสาขา และ 1 ธนาคารไร้สาขา (18 แห่ง) โดยตรวจรายชื่อกับ ธปท. และ สคฝ. ใหม่ทุกครั้ง และระบุธนาคารที่ยังไม่มีผลิตภัณฑ์หรือยังตรวจสอบไม่ได้
+- ไม่รวมสาขาธนาคารต่างประเทศ ธนาคารเฉพาะกิจของรัฐ เช่น ออมสิน ธ.ก.ส. ธอส. สหกรณ์ และผู้ให้บริการที่ไม่ใช่ธนาคารพาณิชย์ไทย
 
 ### ทำอะไรได้บ้าง
 
@@ -50,9 +56,12 @@ $thai-bank-deposit-optimizer มีเงิน 2,000,000 บาท เปรี
 
 ```bash
 python scripts/calc_interest.py --self-test
+python scripts/filter_institutions.py --self-test
 ```
 
-โปรแกรมอ่าน JSON จาก standard input และคำนวณดอกเบี้ยแบบไม่ทบต้นจากส่วนเงินฝากที่ระบุอัตรา จำนวนวัน ฐานปี และภาษีแล้ว ตัวอย่างสมมติ (ไม่ใช่อัตราดอกเบี้ยปัจจุบัน):
+ตัวกรองขอบเขตธนาคารตรวจประเภทนิติบุคคลที่ผ่านการตรวจสอบจากแหล่งทางการแล้ว ไม่ได้ตรวจใบอนุญาตผ่าน API หรือค้นข้อมูลเอง
+
+โปรแกรมคำนวณดอกเบี้ยอ่าน JSON จาก standard input และคำนวณดอกเบี้ยแบบไม่ทบต้นจากส่วนเงินฝากที่ระบุอัตรา จำนวนวัน ฐานปี และภาษีแล้ว ตัวอย่างสมมติ (ไม่ใช่อัตราดอกเบี้ยปัจจุบัน):
 
 ```json
 {
@@ -78,7 +87,11 @@ python scripts/calc_interest.py --self-test
 
 ## English
 
-A reusable Agent Skill for comparing Thai retail commercial-bank deposits, with principal protection and liquidity considered before maximizing estimated net returns.
+A reusable Agent Skill for comparing retail deposits only at commercial banks incorporated and licensed in Thailand, including Thai-licensed virtual banks, with principal protection and liquidity considered before maximizing estimated net returns.
+
+### Bank scope
+
+The starting roster as of 22 December 2026 consists of 17 locally incorporated conventional commercial banks and one virtual bank. Refresh the official BOT and DPA rosters every run. Include locally incorporated foreign-owned banks; exclude foreign-bank branches, specialized state financial institutions, cooperatives and nonbanks. Mark in-scope banks without verified retail offerings; do not rank out-of-scope or unverified legal entities.
 
 ### Features
 
@@ -101,6 +114,7 @@ An online research-capable assistant is required for up-to-date product data. Th
 - [`SKILL.md`](SKILL.md): agent instructions, research workflow, safety checks and output requirements.
 - [`references/research.md`](references/research.md): official sources, product-schema checklist and calculation rules.
 - [`scripts/calc_interest.py`](scripts/calc_interest.py): non-compounding interest calculator and regression checks.
+- [`scripts/filter_institutions.py`](scripts/filter_institutions.py): scope filter for previously verified legal classifications and regression checks.
 - [`agents/openai.yaml`](agents/openai.yaml): skill metadata.
 
 ### Contributing / ร่วมพัฒนา
